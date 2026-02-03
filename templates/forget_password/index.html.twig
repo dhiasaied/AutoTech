@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mot de passe oublié{% endblock %}
+
+{% block body %}
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card-forget_password">
+            <div class="card-body">
+                <!-- Header Section -->
+                <div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+                    <h2>
+                        <span class="highlight-text">Mot de passe oublié</span>
+                    </h2>
+
+                    <p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+                        Si vous avez oublié votre mot de passe, entrez votre adresse e-mail ci-dessous pour recevoir un lien de réinitialisation. 
+                        Assurez-vous d'avoir accès à l'adresse e-mail associée à votre compte pour pouvoir suivre les instructions de réinitialisation.
+                    </p>
+                </div>
+
+                <!-- Notification Section (optional for success/error messages) -->
+                {% if app.flashes('success') %}
+                    <div class="alert alert-success">
+                        {{ app.flashes('success')[0] }}
+                    </div>
+                {% endif %}
+                {% if app.flashes('error') %}
+                    <div class="alert alert-danger">
+                        {{ app.flashes('error')[0] }}
+                    </div>
+                {% endif %}
+
+                <!-- Form Section -->
+                <form action="{{ path('app_forget_password') }}" method="post">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" class="form-control" required autofocus placeholder="Entrez votre adresse e-mail">
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" id="terms_and_conditions" name="terms_and_conditions" class="form-check-input" required>
+                        <label class="form-check-label" for="terms_and_conditions">
+                            J'accepte les <a href="#">termes et conditions</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Réinitialiser le mot de passe
+                    </button>
+                </form>
+
+                <!-- Back to Login Section -->
+                <p class="mt-3 text-center">
+                    <a href="{{ path('app_login') }}">Retour à la connexion</a>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

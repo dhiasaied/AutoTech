@@ -1,0 +1,73 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Énergies{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des énergies</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {# Add button for creating a new energy entry #}
+                        <a href="{{ path('app_Energie') }}" class="btn btn-primary mb-3">
+                            <i class="fas fa-plus"></i> Ajouter une énergie
+                        </a>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Niveau d'énergie</th>
+                                    <th>Énergie consommée</th>
+                                    <th>Énergie régénérée</th>
+                                    <th>Statut de charge</th>
+                                    <th>Autonomie restante</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for energie in Energies %}
+                                    <tr>
+                                        <td>{{ energie.timestamp|date('d/m/Y H:i') }}</td>
+                                        <td>{{ energie.energyLevel }}</td>
+                                        <td>{{ energie.energyConsumed }}</td>
+                                        <td>{{ energie.energyRegenerated }}</td>
+                                        <td>{{ energie.chargingStatus }}</td>
+                                        <td>{{ energie.remainingRange }}</td>
+                                        <td>
+                                            <a href="{{ path('app_Energie_edit', {'id': energie.id}) }}" class="btn btn-warning btn-circle">
+                                                <i class="bi bi-pencil"></i>  {# Bootstrap icon for edit #}
+                                            </a>
+                                            <a href="{{ path('app_Energie_delete', {'id': energie.id}) }}" class="btn btn-danger btn-circle" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette énergie ?')">
+                                                <i class="bi bi-trash"></i>  {# Bootstrap icon for delete #}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">Aucune énergie trouvée.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

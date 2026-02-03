@@ -1,0 +1,70 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Services{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des services</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        <a href="{{ path('app_Service') }}" class="btn btn-primary mb-3">
+                            <i class="fas fa-plus"></i> Ajouter un service
+                        </a>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Titre du service</th>
+                                    <th>Description</th>
+                                    <th>Image</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for service in services %}
+                                    <tr>
+                                        <td>{{ service.title }}</td>
+                                        <td>{{ service.description }}</td>
+                                        <td>
+                                            {% if service.imagePath %}
+                                                <img src="{{ asset(service.imagePath) }}" alt="{{ service.title }}" width="70" />
+                                            {% else %}
+                                                <span>Pas d'image</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{{ path('app_Service_edit', {'id': service.id}) }}" class="btn btn-warning btn-circle">
+                                                <i class="bi bi-pencil"></i>  
+                                            </a>
+                                            <a href="{{ path('app_Service_delete', {'id': service.id}) }}" class="btn btn-danger btn-circle" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce service ?')">
+                                                <i class="bi bi-trash"></i>  
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Aucun service trouvé.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

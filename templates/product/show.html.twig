@@ -1,0 +1,78 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Products{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des Products</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {# Add button for creating a new product #}
+                        <a href="{{ path('app_Product') }}" class="btn btn-primary mb-3">
+                            <i class="fas fa-plus"></i> Ajouter un Product
+                        </a>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nom du Produit</th>
+                                    <th>Description</th>
+                                    <th>Catégorie</th>
+                                    <th>Image</th>
+                                    <th>Prix</th> {# Added column for Price #}
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                             {% for product in products %}
+                                <tr>
+                                    <td>{{ product.name }}</td>
+                                    <td>{{ product.description }}</td>
+                                    <td>{{ product.category }}</td>
+                                    <td>
+                                        {% if product.imagePath %}
+                                            <img src="{{ asset(product.imagePath) }}" alt="{{ product.name }}" width="70" />
+                                        {% else %}
+                                            <span>Pas d'image</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ product.price | number_format(2, ',', ' ') }} €</td> {# Displaying Price with formatting #}
+                                    <td>
+                                        <a href="{{ path('app_Product_edit', {'id': product.id}) }}" class="btn btn-warning btn-circle">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{{ path('app_Product_delete', {'id': product.id}) }}" class="btn btn-danger btn-circle" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce Product ?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center">Aucun Product trouvé.</td> {# Adjusted colspan for new column #}
+                                </tr>
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

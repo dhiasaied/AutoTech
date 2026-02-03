@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande de Devis
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div
+			class="row justify-content-center">
+			<!-- Section Header -->
+			<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown text-center">
+				<h2>
+					<span class="highlight-text">Demande de Devis</span>
+				</h2>
+				<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+					Consultez nos offres ou choisissez nos services premium pour bénéficier d'avantages exclusifs adaptés à vos besoins.
+				</p>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown text-center">
+				<a href="{{ path('app_voir_devis', {'id': modeles.id}) }}" class="btn btn-secondary btn-lg mx-2">
+					<i class="fa fa-file-text"></i>
+					Voir Devis
+				</a>
+				<a href="{{ path('app_premium', {'id': modeles.id}) }}" class="btn btn-warning btn-lg mx-2">
+					<i class="fa fa-diamond"></i>
+					Premium
+				</a>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+

@@ -1,0 +1,71 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Historique des Paiements{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Historique des Paiements</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User ID</th>
+                                        <th>Nom</th>
+                                        <th>Prix unitaire</th>
+                                        <th>Quantité</th>
+                                        <th>Prix total</th>
+                                        <th>Statut</th>
+                                        <th>Date de création</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for paiement in paiements %}
+                                        <tr>
+                                            <td>{{ paiement.id }}</td>
+                                            <td>{{ paiement.user.id }}</td>
+                                            <td>{{ paiement.name }}</td>
+                                            <td>{{ paiement.price | number_format(2, ',', ' ') }} €</td>
+                                            <td>{{ paiement.quantity }}</td>
+                                            <td>{{ paiement.totalPrice | number_format(2, ',', ' ') }} €</td>
+                                            <td>
+                                                <span class="badge text-white {% if paiement.paymentStatus == 'completed' %}bg-success{% elseif paiement.paymentStatus == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                                                    {% if paiement.paymentStatus == 'completed' %}Complété
+                                                    {% elseif paiement.paymentStatus == 'pending' %}En attente
+                                                    {% else %}Échoué{% endif %}
+                                                </span>
+                                            </td>
+                                            <td>{{ paiement.createdAt ? paiement.createdAt|date('d/m/Y H:i') : '' }}</td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="8" class="text-center">Aucun paiement trouvé.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

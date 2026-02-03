@@ -1,0 +1,370 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+<style>
+    :root {
+        --primary-red: #ff1a1a;
+        --dark-red: #cc0000;
+        --light-red: #ff4d4d;
+        --black: #000000;
+        --dark-gray: #1a1a1a;
+        --light-gray: #333333;
+    }
+
+    .register-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .register-box {
+        background: rgba(26, 26, 26, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 500px;
+        box-shadow: 0 15px 35px rgba(255, 26, 26, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 26, 26, 0.1);
+        transform: translateY(0);
+        transition: all 0.3s ease;
+    }
+
+    .register-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(255, 26, 26, 0.3);
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .register-header h2 {
+        color: white;
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 15px;
+        background: linear-gradient(45deg, var(--primary-red), var(--light-red));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .register-header p {
+        color: #cccccc;
+        font-size: 1.1em;
+        line-height: 1.6;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1em;
+        border: 2px solid var(--light-gray);
+        border-radius: 10px;
+        background: rgba(26, 26, 26, 0.7);
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 3px rgba(255, 26, 26, 0.1);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: #888888;
+    }
+
+    .form-control.is-invalid {
+        border-color: var(--primary-red);
+        background-image: none;
+    }
+
+    .form-control.is-valid {
+        border-color: #28a745;
+        background-image: none;
+    }
+
+    .register-button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(45deg, var(--primary-red), var(--dark-red));
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 15px rgba(255, 26, 26, 0.3);
+        margin-top: 20px;
+    }
+
+    .register-button:hover {
+        background: linear-gradient(45deg, var(--dark-red), var(--primary-red));
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 26, 26, 0.4);
+    }
+
+    .register-footer {
+        margin-top: 30px;
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 26, 26, 0.2);
+    }
+
+    .register-footer a {
+        color: var(--primary-red);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .register-footer a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background: linear-gradient(45deg, var(--primary-red), var(--light-red));
+        transition: width 0.3s ease;
+    }
+
+    .register-footer a:hover::after {
+        width: 100%;
+    }
+
+    .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        font-weight: 500;
+    }
+
+    .alert-danger {
+        background: rgba(255, 26, 26, 0.1);
+        border: 1px solid rgba(255, 26, 26, 0.2);
+        color: var(--light-red);
+    }
+
+    .alert-success {
+        background: rgba(40, 167, 69, 0.1);
+        border: 1px solid rgba(40, 167, 69, 0.2);
+        color: #28a745;
+    }
+
+    .password-strength {
+        margin-top: 10px;
+    }
+
+    .progress {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        height: 8px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        transition: width 0.3s ease;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .shake {
+        animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes glow {
+        0% { box-shadow: 0 0 5px rgba(255, 26, 26, 0.2); }
+        50% { box-shadow: 0 0 20px rgba(255, 26, 26, 0.4); }
+        100% { box-shadow: 0 0 5px rgba(255, 26, 26, 0.2); }
+    }
+
+    .register-box {
+        animation: glow 3s infinite;
+    }
+</style>
+
+<div class="register-page">
+	<div class="register-box">
+		<div class="register-header">
+			<h2>Create an Account</h2>
+			<p>To access all Mercedes me features, please create an account. Once registered, you can manage your vehicles, track your car's status, and much more.</p>
+		</div>
+
+		{% for message in app.flashes('error') %}
+			<div class="alert alert-danger shake">
+				{{ message }}
+			</div>
+		{% endfor %}
+
+		{% for message in app.flashes('success') %}
+			<div class="alert alert-success">
+				{{ message }}
+			</div>
+		{% endfor %}
+
+		{{ form_start(registrationForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+			<div class="form-group">
+				{{ form_widget(registrationForm.email, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'Email: Example12@gmail.com'
+				}}) }}
+				{{ form_errors(registrationForm.email) }}
+			</div>
+
+			<div class="form-group">
+				{{ form_widget(registrationForm.firstName, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'First Name'
+				}}) }}
+				{{ form_errors(registrationForm.firstName) }}
+			</div>
+
+			<div class="form-group">
+				{{ form_widget(registrationForm.lastName, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'Last Name'
+				}}) }}
+				{{ form_errors(registrationForm.lastName) }}
+			</div>
+
+			<div class="form-group">
+				{{ form_widget(registrationForm.plainPassword, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'Password'
+				}}) }}
+				{{ form_errors(registrationForm.plainPassword) }}
+				<div class="password-strength" id="password-strength"></div>
+			</div>
+
+			<div class="form-group">
+				{{ form_widget(registrationForm.phone, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'Phone Number'
+				}}) }}
+				{{ form_errors(registrationForm.phone) }}
+			</div>
+
+			<div class="form-group">
+				{{ form_widget(registrationForm.address, {'attr': {
+					'class': 'form-control',
+					'placeholder': 'Address'
+				}}) }}
+				{{ form_errors(registrationForm.address) }}
+			</div>
+
+			<button type="submit" class="register-button">
+				Register
+			</button>
+		{{ form_end(registrationForm) }}
+
+		<div class="register-footer">
+			<a href="{{ path('app_login') }}">Already have an account? Login here</a>
+		</div>
+	</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+	const form = document.querySelector('form');
+	const inputs = form.querySelectorAll('input[required]');
+
+	// Add real-time validation
+	inputs.forEach(input => {
+		input.addEventListener('input', function() {
+			if (this.validity.valid) {
+				this.classList.remove('is-invalid');
+				this.classList.add('is-valid');
+			} else {
+				this.classList.remove('is-valid');
+				this.classList.add('is-invalid');
+			}
+		});
+	});
+
+	// Form submission validation
+	form.addEventListener('submit', function(event) {
+		let isValid = true;
+		inputs.forEach(input => {
+			if (!input.validity.valid) {
+				isValid = false;
+				input.classList.add('is-invalid');
+			}
+		});
+
+		if (!isValid) {
+			event.preventDefault();
+			const registerBox = document.querySelector('.register-box');
+			registerBox.classList.add('shake');
+			setTimeout(() => registerBox.classList.remove('shake'), 500);
+		}
+	});
+
+	// Password strength indicator with red theme
+	const passwordInput = document.querySelector('input[type="password"]');
+	if (passwordInput) {
+		passwordInput.addEventListener('input', function() {
+			const password = this.value;
+			let strength = 0;
+			
+			if (password.length >= 8) strength++;
+			if (password.match(/[A-Z]/)) strength++;
+			if (password.match(/[0-9]/)) strength++;
+			if (password.match(/[^A-Za-z0-9]/)) strength++;
+			
+			const strengthText = ['Très faible', 'Faible', 'Moyen', 'Fort', 'Très fort'][strength];
+			const strengthColors = [
+				'var(--primary-red)',
+				'var(--light-red)',
+				'#ffa500',
+				'#2ecc71',
+				'#27ae60'
+			];
+			
+			const strengthIndicator = document.getElementById('password-strength');
+			if (password.length > 0) {
+				strengthIndicator.innerHTML = `
+					<div class="progress">
+						<div class="progress-bar" role="progressbar" 
+							 style="width: ${(strength + 1) * 20}%; background-color: ${strengthColors[strength]}" 
+							 aria-valuenow="${(strength + 1) * 20}" 
+							 aria-valuemin="0" 
+							 aria-valuemax="100">
+						</div>
+					</div>
+					<small style="color: ${strengthColors[strength]}; display: block; text-align: center; margin-top: 5px;">
+						${strengthText}
+					</small>
+				`;
+			} else {
+				strengthIndicator.innerHTML = '';
+			}
+		});
+	}
+});
+</script>
+{% endblock %}

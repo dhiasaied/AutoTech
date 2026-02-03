@@ -1,0 +1,45 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Formulaire de Service{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Ajouter un nouveau service</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Titre du service</label>
+                                <input type="text" class="form-control" id="title" name="title" placeholder="Ex: Car Checkup" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description détaillée</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                            </div>
+                           <div class="mb-3">
+                                <label for="imagePath" class="form-label">image du services</label>
+                                <input type="file" class="form-control" id="imagePath" name="image" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Soumettre</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

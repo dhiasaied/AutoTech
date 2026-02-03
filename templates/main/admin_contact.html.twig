@@ -1,0 +1,89 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Contact Messages{% endblock %}
+
+{% block body %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Contact Messages</h4>
+                </div>
+                <div class="card-body">
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                    <th>Response</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for contact in contacts %}
+                                    <tr>
+                                        <td>{{ contact.name }}</td>
+                                        <td>{{ contact.email }}</td>
+                                        <td>{{ contact.message }}</td>
+                                        <td>{{ contact.date|date('Y-m-d H:i') }}</td>
+                                        <td>
+                                            {% if contact.response %}
+                                                <span class="badge bg-success">Responded</span>
+                                            {% else %}
+                                                <span class="badge bg-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#responseModal{{ contact.id }}">
+                                                <i class="fa fa-reply"></i> Respond
+                                            </button>
+                                        </td>
+                                    </tr>
+
+                                    <!-- Response Modal -->
+                                    <div class="modal fade" id="responseModal{{ contact.id }}" tabindex="-1" aria-labelledby="responseModalLabel{{ contact.id }}" aria-hidden="true">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="responseModalLabel{{ contact.id }}">Respond to {{ contact.name }}</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <form action="{{ path('app_contact_response', {'id': contact.id}) }}" method="post">
+                                                    <div class="modal-body">
+                                                        <div class="mb-3">
+                                                            <label class="form-label">Original Message</label>
+                                                            <p class="form-control-static">{{ contact.message }}</p>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <label for="response{{ contact.id }}" class="form-label">Your Response</label>
+                                                            <textarea class="form-control" id="response{{ contact.id }}" name="response" rows="4" required></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                                        <button type="submit" class="btn btn-primary">Send Response</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

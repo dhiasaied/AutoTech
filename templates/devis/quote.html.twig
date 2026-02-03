@@ -1,0 +1,180 @@
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css/devis.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <!-- Logo Section -->
+        <div class="text-center mb-4">
+            <div class="logo-container">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" class="logo-img">
+            </div>
+        </div>
+
+        <!-- Devis Number, Date and Dates Section -->
+        <div>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>
+                        <strong>DEVIS N°:</strong>
+                        {{ modeles.id }}-{{ 'N/A' }}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 text-right">
+                    <p>
+                        <strong>Date d'émission:</strong>
+                        {{ "now"|date("d/m/Y") }}
+                    </p>
+                    <p>
+                        <strong>Date d'échéance:</strong>
+                        {{ "now"|date_modify("+30 days")|date("d/m/Y") }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Header Section -->
+        <div>
+            <h4 class="font-weight-bold">
+                <i class="fas fa-info-circle"></i>
+                Intitulé: Motif ou présentation du devis
+            </h4>
+              {% if user is not null %}
+			<div>
+				<h4 class="font-weight-bold">
+					<i class="fas fa-user"></i>
+					FACTURÉ À
+				</h4>
+				<p>{{ user.firstName }}
+					{{ user.lastName }}</p>
+				<p>{{ user.address }}</p>
+				<p>{{ user.phone }}</p>
+			</div>
+		{% else %}
+			<div>
+				<p>Il n'y a pas de Utilisateur disponible pour le moment</p>
+			</div>
+		{% endif %}
+            <h3 class="text-primary">{{ modeles.nom }}</h3>
+            <p>{{ modeles.description }}</p>
+        </div>
+      
+        <hr class="my-4">
+
+        <!-- Total and Options Section -->
+        <div>
+            <h4 class="font-weight-bold">
+                <i class="fas fa-cogs"></i>
+                Détails du Premium Services
+            </h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Accessoires Sélectionnés</th>
+                        <th scope="col">Modifications Sélectionnées</th>
+                        <th scope="col">Couleur Sélectionnée</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            {% if selectedAccessories is not empty %}
+                                <ul>
+                                    {% for accessory in selectedAccessories %}
+                                        <li>{{ accessory }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                Aucune sélection d'accessoires
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if selectedModifications is not empty %}
+                                <ul>
+                                    {% for modification in selectedModifications %}
+                                        <li>{{ modification }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                Aucune sélection de modifications
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if selectedColor %}
+                                {{ selectedColor }}
+                            {% else %}
+                                Aucune couleur sélectionnée
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="total-section">
+			<div class="total-amount">
+				<strong>
+					Montant Total :
+                            {{ totalPrice }} €
+				</strong>
+			</div>
+		</div>
+
+        <hr class="my-4">
+
+
+
+        <hr class="my-4">
+
+        <!-- Footer with Payment Terms -->
+        <div>
+            <h4 class="font-weight-bold">
+                <i class="fas fa-credit-card"></i>
+                CONDITIONS ET MODALITÉS DE PAIEMENT
+            </h4>
+            <p>Le paiement est dû dans 30 jours</p>
+            <p>Biat Bank Tunisie</p>
+            <p>IBAN: TN59 0010 6000 1000 1234 5678 912</p>
+            <p>SWIFT/BIC: BIATTNTT</p>
+        </div>
+
+        <hr class="my-4">
+
+        <div>
+            <h4 class="font-weight-bold">
+                <i class="fas fa-money-check-alt"></i>
+                Moyens de Paiement
+            </h4>
+            <p>Le paiement peut être effectué par virement bancaire, carte de crédit, ou chèque.</p>
+        </div>
+
+        <div>
+            <p>
+                <strong>Note:</strong>
+                Vous êtes en franchise de TVA, il est donc inutile de faire apparaître les lignes HT, TVA, TTC.
+            </p>
+            <p>
+                <strong>Remarque:</strong>
+                vos clients professionnels ne pourront pas récupérer la TVA sur vos prestations.
+            </p>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Total Section -->
+        <div class="mt-5">
+            <p class="font-italic">Merci</p>
+
+            <!-- Signature Section -->
+            <div class="text-center">
+                <img src="{{ asset('images/signature.png') }}" alt="Signature">
+            </div>
+        </div>
+    </div>
+{% endblock %}

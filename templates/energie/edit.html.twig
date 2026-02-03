@@ -1,0 +1,58 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Modifier l'Énergie{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Modifier l'énergie</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="timestamp" class="form-label">Timestamp</label>
+                                <input type="datetime-local" class="form-control" id="timestamp" name="timestamp" value="{{ Energie.timestamp|date('Y-m-d\TH:i') }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="energyLevel" class="form-label">Niveau d'énergie</label>
+                                <input type="number" step="0.01" class="form-control" id="energyLevel" name="energyLevel" value="{{ Energie.energyLevel }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="energyConsumed" class="form-label">Énergie consommée</label>
+                                <input type="number" step="0.01" class="form-control" id="energyConsumed" name="energyConsumed" value="{{ Energie.energyConsumed }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="energyRegenerated" class="form-label">Énergie régénérée</label>
+                                <input type="number" step="0.01" class="form-control" id="energyRegenerated" name="energyRegenerated" value="{{ Energie.energyRegenerated }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="chargingStatus" class="form-label">Statut de charge</label>
+                                <input type="text" class="form-control" id="chargingStatus" name="chargingStatus" value="{{ Energie.chargingStatus }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="remainingRange" class="form-label">Autonomie restante</label>
+                                <input type="number" step="0.01" class="form-control" id="remainingRange" name="remainingRange" value="{{ Energie.remainingRange }}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Utilisateurs{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des utilisateurs</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Prénom</th>
+                                    <th>Nom</th>
+                                    <th>Téléphone</th>
+                                    <th>Adresse</th>
+                                    <th>Rôle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                    <tr>
+                                        <td>{{ user.email }}</td>
+                                        <td>{{ user.firstName }}</td>
+                                        <td>{{ user.lastName }}</td>
+                                        <td>{{ user.phone }}</td>
+                                        <td>{{ user.address }}</td>
+                                        <td>
+                                            <form action="{{ path('app_user_role_update', {'id': user.id}) }}" method="POST" class="role-form">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('update-role-' ~ user.id) }}">
+                                                <select name="role" class="form-control" onchange="this.form.submit()">
+                                                    <option value="ROLE_USER" {% if 'ROLE_USER' in user.roles %}selected{% endif %}>Utilisateur</option>
+                                                    <option value="ROLE_TECHNICIAN" {% if 'ROLE_TECHNICIAN' in user.roles %}selected{% endif %}>Technicien</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">Aucun utilisateur trouvé.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .role-form {
+            margin: 0;
+        }
+        .role-form select {
+            width: auto;
+            display: inline-block;
+        }
+    </style>
+
+    <script>
+        function deleteUser(userId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                document.getElementById(`delete-form-${userId}`).submit();
+            }
+        }
+    </script>
+{% endblock %}

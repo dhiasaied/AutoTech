@@ -1,0 +1,94 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Modifier le Véhicule{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Modifier le véhicule</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="modele" class="form-label">Modèle</label>
+                                <input type="text" class="form-control" id="modele" name="modele" value="{{ vehicule.modele }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="immatriculation" class="form-label">Immatriculation</label>
+                                <input type="text" class="form-control" id="immatriculation" name="immatriculation" value="{{ vehicule.immatriculation }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="statut" class="form-label">Statut</label>
+                                <select class="form-control" id="statut" name="statut" required>
+                                    <option value="active" {% if vehicule.statut == 'active' %}selected{% endif %}>Actif</option>
+                                    <option value="inactive" {% if vehicule.statut == 'inactive' %}selected{% endif %}>Inactif</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="kilometrage" class="form-label">Kilométrage</label>
+                                <input type="number" class="form-control" id="kilometrage" name="kilometrage" value="{{ vehicule.kilometrage }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="carburant" class="form-label">Carburant</label>
+                                <input type="text" class="form-control" id="carburant" name="carburant" value="{{ vehicule.carburant }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="pressionPneus" class="form-label">Pression des pneus</label>
+                                <input type="number" class="form-control" id="pressionPneus" name="pressionPneus" step="0.1" value="{{ vehicule.pressionPneus }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="temperateurMoteur" class="form-label">Température moteur</label>
+                                <input type="number" class="form-control" id="temperateurMoteur" name="temperateurMoteur" step="0.1" value="{{ vehicule.temperateurMoteur }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="localisation" class="form-label">Localisation</label>
+                                <input type="text" class="form-control" id="localisation" name="loacalisation" value="{{ vehicule.loacalisation }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="batterie" class="form-label">Batterie</label>
+                                <input type="number" class="form-control" id="batterie" name="batterie" step="0.1" value="{{ vehicule.batterie }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="connectiviteBlutooth" class="form-label">Connectivité Bluetooth</label>
+                                <select class="form-control" id="connectiviteBlutooth" name="connectiviteBlutooth">
+                                    <option value="1" {% if vehicule.connectiviteBlutooth == 1 %}selected{% endif %}>Oui</option>
+                                    <option value="0" {% if vehicule.connectiviteBlutooth == 0 %}selected{% endif %}>Non</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="connectiviteWifi" class="form-label">Connectivité Wifi</label>
+                                <select class="form-control" id="connectiviteWifi" name="connectiviteWifi">
+                                    <option value="1" {% if vehicule.connectiviteWifi == 1 %}selected{% endif %}>Oui</option>
+                                    <option value="0" {% if vehicule.connectiviteWifi == 0 %}selected{% endif %}>Non</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="moteurConnecte" class="form-label">Moteur connecté</label>
+                                <select class="form-control" id="moteurConnecte" name="moteurConnecte">
+                                    <option value="1" {% if vehicule.moteurConnecte == 1 %}selected{% endif %}>Oui</option>
+                                    <option value="0" {% if vehicule.moteurConnecte == 0 %}selected{% endif %}>Non</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Ventes{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des ventes</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        {# Add button for creating a new sale #}
+                        <a href="{{ path('app_vente') }}" class="btn btn-primary mb-3">
+                            <i class="fas fa-plus"></i> Ajouter une vente
+                        </a>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Modèle</th>
+                                    <th>Prix</th>
+                                    <th>Date</th>
+                                    <th>Nom du Client</th>
+                                    <th>Email du Client</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for vente in Ventes %}
+                                    <tr>
+                                        <td>{{ vente.modele }}</td>
+                                        <td>{{ vente.prix }} €</td>
+                                        <td>{{ vente.date|date('d-m-Y H:i') }}</td>
+                                        <td>{{ vente.clientNom }}</td>
+                                        <td>{{ vente.clientEmail }}</td>
+                                        <td>
+                                            <a href="{{ path('app_vente_edit', {'id': vente.id}) }}" class="btn btn-warning btn-circle">
+                                                <i class="bi bi-pencil"></i> {# Bootstrap icon for edit #}
+                                            </a>
+                                            <a href="{{ path('app_vente_delete', {'id': vente.id}) }}" class="btn btn-danger btn-circle" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette vente ?')">
+                                                <i class="bi bi-trash"></i> {# Bootstrap icon for delete #}
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="6" class="text-center">Aucune vente trouvée.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

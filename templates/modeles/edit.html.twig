@@ -1,0 +1,55 @@
+{% extends 'baseback.html.twig' %} 
+
+{% block title %}Modifier le Modèle{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Modifier le Modèle</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Afficher les messages Flash, s'il y en a #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="nom" class="form-label">Nom du Modèle</label>
+                                <input type="text" class="form-control" id="nom" name="nom" value="{{ modeles.nom }}" required>  
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required>{{ modeles.description }}</textarea> 
+                            </div>
+                           <div class="mb-3">
+                                <label for="image" class="form-label">Image du modeles</label>
+                                <input type="file" class="form-control" id="image" name="image">
+                                {% if modeles.imagePath %}
+                                    <div class="mt-2">
+                                        <img src="{{ asset(modeles.imagePath) }}" alt="Image du modeles" class="img-fluid" style="max-width: 300px;">
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="mb-3">
+                                <label for="prix" class="form-label">Prix</label>
+                                <input type="text" class="form-control" id="prix" name="prix" value="{{ modeles.prix }}" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

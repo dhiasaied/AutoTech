@@ -1,0 +1,1218 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}D&M{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Services Section Styling */
+        .services-section {
+            padding: 120px 0;
+            background: #000000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+        }
+
+        .section-title {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-line {
+            width: 80px;
+            height: 3px;
+            background: #ff0000;
+            margin: 0 auto 2rem;
+            border-radius: 3px;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .services-section .section-description {
+            color: #000000;
+        }
+
+        .products-section .section-description {
+            color: #ffffff;
+        }
+
+        .service-box {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+        }
+
+        .service-box img {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 1.5rem;
+            object-fit: contain;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-box h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-box p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        /* Products Section Styling */
+        .products-section {
+            padding: 120px 0;
+            background: #000000;
+            position: relative;
+        }
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            overflow: hidden;
+            height: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+        }
+
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-content h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .category {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        .category i {
+            color: #ff0000;
+            margin-right: 0.5rem;
+        }
+
+        .price {
+            color: #ff0000;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .no-services, .no-products {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background-color: #ff0000;
+            border-color: #ff0000;
+        }
+
+        .btn-primary:hover {
+            background-color: #cc0000;
+            border-color: #cc0000;
+        }
+
+        @media (max-width: 991px) {
+            .services-section, .products-section {
+                padding: 80px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .service-box, .product-card {
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .product-image {
+                height: 200px;
+            }
+
+            .product-content h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* About Section Styling */
+        .about-sec {
+            padding: 120px 0;
+            background: #000000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-sec::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+        }
+
+        .about-sec h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-sec .highlight-text {
+            color: #ff0000;
+        }
+
+        .about-sec p {
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .custom-sec-img {
+            padding: 0 20px;
+        }
+
+        .custom-sec-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .custom-sec-img img:hover {
+            transform: scale(1.02);
+        }
+
+        .customized-text {
+            padding: 0 20px;
+        }
+
+        .customized-text p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .customized-text strong {
+            color: #ff0000;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .customized-text .row {
+            margin-bottom: 2rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .customized-text .row:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.5);
+        }
+
+        @media (max-width: 991px) {
+            .about-sec {
+                padding: 80px 0;
+            }
+
+            .custom-sec-img {
+                margin-bottom: 3rem;
+            }
+
+            .customized-text .row {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .about-sec h2 {
+                font-size: 2rem;
+            }
+
+            .customized-text p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+	<!-- Main Slider End -->
+
+	<section id="services" class="section-wrapper services-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2 class="section-title">
+						<span class="highlight-text">Services</span>
+					</h2>
+					<div class="header-line"></div>
+					<p class="section-description">
+						D&M me Services offre une expérience de connectivité unique et professionnelle, intégrant des services numériques avancés pour un confort, une sécurité et une assistance inégalés.
+					</p>
+				</div>
+				<div class="our-services">
+					<div class="row g-4">
+						{% for service in services %}
+							<div class="col-md-4 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay=".2s">
+								<div class="service-box">
+									<img src="{{ asset(service.imagePath) }}" alt="{{ service.title }}">
+									<h3>{{ service.title }}</h3>
+									<p>{{ service.description }}</p>
+								</div>
+							</div>
+						{% else %}
+							<div class="col-12 text-center">
+								<p class="no-services">Aucun service trouvé.</p>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="products" class="section-wrapper products-section">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2 class="section-title">
+						<span class="highlight-text">Produits</span>
+					</h2>
+					<div class="header-line"></div>
+					<p class="section-description">
+						Découvrez nos produits innovants conçus pour améliorer les performances, la sécurité et la connectivité de votre véhicule.
+					</p>
+				</div>
+				<div class="our-products">
+					<div class="row g-4">
+						{% for product in products %}
+							<div class="col-md-4 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay=".2s">
+								<div class="product-card">
+									<div class="product-image">
+										<img src="{{ asset(product.imagePath) }}" alt="{{ product.name }}">
+										<div class="product-overlay">
+											<a href="#" class="btn btn-primary">Voir détails</a>
+										</div>
+									</div>
+									<div class="product-content">
+										<h3>{{ product.name }}</h3>
+										<p class="product-description">{{ product.description | slice(0, 80) ~ '...' }}</p>
+										<div class="product-meta">
+											<span class="category"><i class="fas fa-tag"></i> {{ product.category }}</span>
+											<span class="price">{{ product.price | number_format(2) }} €</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						{% else %}
+							<div class="col-12 text-center">
+								<p class="no-products">Aucun produit disponible.</p>
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="about" class="about-sec section-wrapper description">
+		<div class="container">
+			<div class="row">
+				<!-- Section Header -->
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2>
+						<span class="highlight-text">About</span>
+					</h2>
+					<p class="lead mb-5">
+						D&M vous invite à découvrir une expérience automobile exceptionnelle. Explorez notre gamme de véhicules innovants, plongez dans les dernières technologies et profitez de services exclusifs conçus pour répondre à vos besoins, tout en redéfinissant votre expérience de conduite.
+					</p>
+				</div>
+				<!-- Section Header End -->
+
+				<div class="col-md-6 col-sm-6 col-xs-12 custom-sec-img wow fadeInDown">
+					<img src="{{ asset('images/features.jpg') }}" alt="Custom Image">
+				</div>
+
+				<div class="col-md-6 col-sm-6 col-xs-12 customized-text wow fadeInDown black-ed">
+					<p>D&M vous ouvre les portes d'une nouvelle ère automobile. Plongez dans l'excellence avec notre sélection de véhicules de pointe, découvrez des technologies révolutionnaires et bénéficiez de services personnalisés qui transcendent l'expérience de conduite</p>
+					<div class="row">
+						<div class="col-md-11">
+							<strong>Découvrez notre Collection Exclusivement Sélectionnée</strong>
+							<p>Plongez dans l'univers raffiné de D&M, où chaque véhicule incarne l'alliance parfaite entre style et performance. Notre collection soigneusement sélectionnée vous propose des modèles emblématiques, conçus pour surpasser vos attentes en matière de luxe et d'innovation.</p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-11">
+							<strong>Technologies de Pointe pour une Conduite Avancée</strong>
+							<p>Explorez les dernières avancées technologiques chez D&M. Des systèmes de sécurité intelligents aux interfaces intuitives, chaque véhicule est équipé pour vous offrir une expérience de conduite sûre, confortable et connectée. Profitez d'une intégration transparente avec votre style de vie moderne.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+<section class="menus style3" id="menuCard">
+	<div class="container">
+		<div class="row">
+			<!-- Section Header -->
+			<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+				<h2>
+					<span class="highlight-text">Price Card</span>
+				</h2>
+				<p class="lead mb-5">
+					Explorez les tarifs compétitifs de D&M, conçus pour vous offrir le meilleur rapport qualité-prix dans le monde de l'automobile de luxe. Nos offres transparentes et attractives incluent des options de financement flexibles et des promotions spéciales sur une sélection de modèles. Découvrez comment D&M rend l'excellence accessible, sans compromis.
+				</p>
+			</div>
+			<!-- Section Header End -->
+
+			<div class="menus-container">
+				<div class="menu row">
+					{% for modele in modeles %}
+						<div class="col-md-6 wow fadeInRight animated">
+							<div class="menu-column">
+								<!-- Modèle -->
+								<div class="card">
+									<img src="{{ asset(modele.imagePath) }}" alt="{{ modele.nom }}" class="card-img-top"/>
+									<div class="card-body">
+										<h5 class="card-title">{{ modele.nom }}</h5>
+										<!-- Circle color indicators -->
+										<div class="color-circles">
+											<span class="color-circle white"></span>
+											<span class="color-circle grey"></span>
+											<span class="color-circle black"></span>
+											<span class="color-circle red"></span>
+											<span class="color-circle blue"></span>
+										</div>
+										<p class="card-text">{{ modele.description }}</p>
+										<div class="food-price">
+											<span>{{ modele.prix }}</span>
+										</div>
+									</div>
+									<!-- /card-body -->
+								</div>
+								<!-- /card -->
+							</div>
+							<!-- /menu-column -->
+						</div>
+						<!-- /col-md-6 -->
+					{% endfor %}
+				</div>
+				<!-- /row -->
+			</div>
+			<!-- /menus-container -->
+		</div>
+		<!-- /container -->
+	</div>
+</section>
+
+<!-- CSS for circle colors -->
+
+
+<section id="portfolio" class="bgSection portfolio-section">
+    <div class="container">
+        <div class="row">
+            <!-- Section Header -->
+            <div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+                <h2>
+                    <span class="highlight-text">Gallery</span>
+                </h2>
+
+                <p class="lead mb-5">
+                    Plongez dans l'univers captivant de D&M à travers notre galerie. Découvrez une collection de photos et de vidéos mettant en valeur nos modèles emblématiques, nos innovations technologiques et l'élégance intemporelle qui caractérise chaque véhicule. Laissez-vous inspirer et envisagez votre prochaine expérience de conduite avec D&M.
+                </p>
+            </div>
+            <!-- Section Header End -->
+        </div>
+    </div>
+    <!-- Works -->
+    <div class="portfolio-works wow fadeIn" data-wow-duration="2s">
+
+        <!-- Filter Button Start -->
+        <div id="portfolio-filter" class="portfolio-filter-btn-group">
+            <ul>
+                <li>
+                    <a href="#" class="selected" data-filter="*">ALL</a>
+                    <a href="#" data-filter=".Wash">Wash</a>
+                    <a href="#" data-filter=".Paint">Paint</a>
+                    <a href="#" data-filter=".Repair">Repair</a>
+                    <a href="#" data-filter=".Support">Support</a>
+                </li>
+            </ul>
+        </div>
+        <!-- Filter Button End -->
+
+        <div class="portfolio-items">
+            <!-- Loop through each gallery item -->
+            {% for galleryItem in galleryItems %}
+            <div class="item portfolio-item {{ galleryItem.category }}">
+                <img src="{{ asset(galleryItem.imagePath) }}" alt="{{ galleryItem.title }}">
+                <div class="portfolio-details-wrapper">
+                    <div class="portfolio-details">
+                        <div class="portfolio-meta-btn">
+                            <ul class="work-meta">
+                                <li class="lighbox">
+                                    <a href="{{ asset(galleryItem.imagePath) }}" class="featured-work-img">
+                                        <i class="fa fa-search-plus"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+	<!-- Portfolio Section End -->
+
+
+<section id="info" class="info-section">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+            <h2 class="section-title">
+                <span class="highlight-text">Nos Chiffres Clés</span>
+            </h2>
+            <div class="header-line"></div>
+            <p class="section-description">
+                Découvrez les chiffres qui témoignent de notre excellence et de notre impact dans l'industrie automobile. 
+                Ces statistiques reflètent notre engagement continu envers l'innovation et la satisfaction client.
+            </p>
+        </div>
+
+        <div class="row stats-container">
+            <!-- Stat Card 1 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="stat-card wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="stat-icon">
+                        <i class="fa fa-truck"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="1200000">
+                            <span class="counter">1.2</span>M
+                        </div>
+                        <h4 class="stat-title">Véhicules Connectés</h4>
+                        <p class="stat-description">Véhicules équipés de notre technologie de pointe</p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stat Card 2 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="stat-card wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="stat-icon">
+                        <i class="fa fa-car"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="320">
+                            <span class="counter">320</span>
+                        </div>
+                        <h4 class="stat-title">Modèles Lancés</h4>
+                        <p class="stat-description">Différents modèles créés et commercialisés</p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stat Card 3 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="stat-card wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="stat-icon">
+                        <i class="fa fa-globe"></i>
+                        <div class="icon-bg"></div>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" data-count="190">
+                            <span class="counter">190</span>
+                            <span class="stat-suffix">Pays</span>
+                        </div>
+                        <h4 class="stat-title">Présence Mondiale</h4>
+                        <p class="stat-description">Pays où nos services sont disponibles</p>
+                    </div>
+                    <div class="stat-progress">
+                        <div class="progress-bar" style="width: 95%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+    .info-section {
+        padding: 120px 0;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .info-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        opacity: 0.03;
+    }
+
+    .section-title {
+        color: #fff;
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .header-line {
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(to right, #ff3333, #ff6666);
+        margin: 0 auto 2rem;
+        border-radius: 3px;
+    }
+
+    .section-description {
+        color: rgba(255,255,255,0.8);
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 4rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .stats-container {
+        justify-content: center;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        padding: 2rem;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-icon {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-icon i {
+        position: relative;
+        z-index: 2;
+        font-size: 2.5rem;
+        color: #ff3333;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 51, 51, 0.1);
+        border-radius: 20px;
+        transform: rotate(45deg);
+        transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover .icon-bg {
+        transform: rotate(90deg);
+    }
+
+    .stat-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.25rem;
+    }
+
+    .counter {
+        background: linear-gradient(to right, #ff3333, #ff6666);
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-suffix {
+        font-size: 1.5rem;
+        color: rgba(255,255,255,0.8);
+        margin-left: 0.5rem;
+    }
+
+    .stat-title {
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+    }
+
+    .stat-description {
+        color: rgba(255,255,255,0.6);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-progress {
+        height: 3px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(to right, #ff3333, #ff6666);
+        border-radius: 3px;
+        transition: width 1.5s ease-in-out;
+    }
+
+    @media (max-width: 991px) {
+        .info-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .stat-card {
+            margin-bottom: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stat-number {
+            font-size: 2.5rem;
+        }
+
+        .stat-suffix {
+            font-size: 1.25rem;
+        }
+    }
+    </style>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Intersection Observer for counting animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target.querySelector('.counter');
+                    const target = parseInt(entry.target.dataset.count);
+                    
+                    if (counter && !counter.classList.contains('counted')) {
+                        counter.classList.add('counted');
+                        
+                        let current = 0;
+                        const increment = target / 50;
+                        const duration = 1500;
+                        const step = duration / 50;
+                        
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.textContent = Math.round(current).toLocaleString();
+                                setTimeout(updateCounter, step);
+                            } else {
+                                counter.textContent = target.toLocaleString();
+                            }
+                        };
+                        
+                        updateCounter();
+                    }
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        // Observe all stat numbers
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            observer.observe(stat);
+        });
+    });
+    </script>
+</section>
+
+
+
+	<section id="team" class="bgSection teams-section">
+		<div class="container">
+			<div class="row">
+				<!-- Section Header -->
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2 class="section-title">
+						<span class="highlight-text">Notre Équipe</span>
+					</h2>
+					<div class="header-line"></div>
+					<p class="section-description">
+						Découvrez les talents exceptionnels qui font de D&M une référence dans l'industrie automobile. Notre équipe passionnée combine expertise technique et vision innovante pour vous offrir une expérience unique.
+					</p>
+				</div>
+
+				<!-- Team Members -->
+				<div class="row team-container">
+					<!-- Team Member 1 -->
+					<div class="col-lg-4 col-md-6 mb-4 wow fadeInUp" data-wow-delay="0.2s">
+						<div class="team-card">
+							<div class="team-card-inner">
+								<div class="team-card-front">
+									<div class="member-image">
+										<img src="images/img-teams/team1.png" alt="Dhiaeddinesaied">
+									</div>
+									<div class="member-info">
+										<h3>Dhiaeddinesaied</h3>
+										<span class="position">Développeur Full Stack</span>
+									</div>
+								</div>
+								<div class="team-card-back">
+									<div class="member-bio">
+										<p>Expert en développement web et passionné par les nouvelles technologies</p>
+										<div class="member-social">
+											<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Team Member 2 -->
+					<div class="col-lg-4 col-md-6 mb-4 wow fadeInUp" data-wow-delay="0.4s">
+						<div class="team-card">
+							<div class="team-card-inner">
+								<div class="team-card-front">
+									<div class="member-image">
+										<img src="images/img-teams/team2.jpg" alt="Mootaz Mansouri">
+									</div>
+									<div class="member-info">
+										<h3>Mootaz Mansouri</h3>
+										<span class="position">Développeur Backend</span>
+									</div>
+								</div>
+								<div class="team-card-back">
+									<div class="member-bio">
+										<p>Spécialiste en architecture logicielle et performance des applications</p>
+										<div class="member-social">
+											<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Team Member 3 -->
+					<div class="col-lg-4 col-md-6 mb-4 wow fadeInUp" data-wow-delay="0.6s">
+						<div class="team-card">
+							<div class="team-card-inner">
+								<div class="team-card-front">
+									<div class="member-image">
+										<img src="images/img-teams/team3.png" alt="Elite-Formation">
+									</div>
+									<div class="member-info">
+										<h3>Elite-Formation</h3>
+										<span class="position">Centre de Formation</span>
+									</div>
+								</div>
+								<div class="team-card-back">
+									<div class="member-bio">
+										<p>Centre d'excellence pour la formation professionnelle en développement</p>
+										<div class="member-social">
+											<a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+											<a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<style>
+	.teams-section {
+		padding: 120px 0;
+		background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.teams-section::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		opacity: 0.03;
+	}
+
+	.section-title {
+		color: #fff;
+		font-size: 2.5rem;
+		font-weight: 700;
+		text-align: center;
+		margin-bottom: 1.5rem;
+		position: relative;
+	}
+
+	.header-line {
+		width: 80px;
+		height: 3px;
+		background: linear-gradient(to right, #ff3333, #ff6666);
+		margin: 0 auto 2rem;
+		border-radius: 3px;
+	}
+
+	.section-description {
+		color: rgba(255,255,255,0.8);
+		text-align: center;
+		max-width: 800px;
+		margin: 0 auto 4rem;
+		font-size: 1.1rem;
+		line-height: 1.8;
+	}
+
+	.team-container {
+		justify-content: center;
+	}
+
+	.team-card {
+		perspective: 1000px;
+		height: 450px;
+	}
+
+	.team-card-inner {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		transition: transform 0.8s;
+		transform-style: preserve-3d;
+		cursor: pointer;
+	}
+
+	.team-card:hover .team-card-inner {
+		transform: rotateY(180deg);
+	}
+
+	.team-card-front,
+	.team-card-back {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		backface-visibility: hidden;
+		border-radius: 20px;
+		overflow: hidden;
+	}
+
+	.team-card-front {
+		background: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.team-card-back {
+		background: linear-gradient(135deg, #ff3333 0%, #cc0000 100%);
+		transform: rotateY(180deg);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 2rem;
+	}
+
+	.member-image {
+		width: 100%;
+		height: 300px;
+		overflow: hidden;
+	}
+
+	.member-image img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s ease;
+	}
+
+	.member-info {
+		padding: 1.5rem;
+		text-align: center;
+	}
+
+	.member-info h3 {
+		color: #fff;
+		font-size: 1.5rem;
+		font-weight: 600;
+		margin: 0 0 0.5rem;
+	}
+
+	.member-info .position {
+		color: #ff3333;
+		font-size: 1rem;
+		font-weight: 500;
+		display: block;
+	}
+
+	.member-bio {
+		text-align: center;
+		color: #fff;
+	}
+
+	.member-bio p {
+		font-size: 1rem;
+		line-height: 1.6;
+		margin-bottom: 2rem;
+	}
+
+	.member-social {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+	}
+
+	.social-icon {
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: rgba(255,255,255,0.2);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: #fff;
+		font-size: 1rem;
+		transition: all 0.3s ease;
+	}
+
+	.social-icon:hover {
+		background: #fff;
+		color: #ff3333;
+		transform: translateY(-3px);
+	}
+
+	@media (max-width: 991px) {
+		.team-card {
+			height: 400px;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.teams-section {
+			padding: 80px 0;
+		}
+
+		.section-title {
+			font-size: 2rem;
+		}
+
+		.team-card {
+			height: 380px;
+		}
+
+		.member-image {
+			height: 250px;
+		}
+	}
+	</style>
+</section>
+
+
+<section id="download" class="section-wrapper download-section" data-stellar-background-ratio="0.5">
+        <div class="parallax-overlay"></div>
+        <div class="container">
+            <div class="row">
+
+                <!-- Section Header -->
+                <div class="col-md-12 col-sm-12 col-xs-12 section-header">
+                    <h2>
+                        <span class="highlight-text">Download Our Application</span>
+                    </h2>
+                    <p class="lead mb-5">
+                        You can download our app directly from the app stores.
+                        Find us on the <strong>App Store</strong> and the 
+                        <strong>Google Play Store</strong> to take advantage of all our features and stay connected with our services.
+                    </p>
+                </div>
+                <!-- Section Header End -->
+
+                <div class="download-details">
+
+                    <!-- Download Cards -->
+                    <div class="col-md-12" style="text-align: center;">
+                        <div class="download-card">
+                            <img src="https://flowpoolandstudio.co.nz/wp-content/uploads/2020/08/Icons-App-Store-Google-play.png" 
+                                 alt="Télécharger sur Google Play" style="max-width: 33%; display: block; margin: 0 auto;">
+                        </div>
+                    </div>
+                    <!-- Download Cards End -->
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+	<!-- Contact Section End -->
+{% endblock %}
+

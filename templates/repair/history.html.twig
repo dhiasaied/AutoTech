@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Repair History{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <h1 class="text-center mb-4">Repair History</h1>
+
+        {# Date Filter Form #}
+        <div class="row mb-4">
+            <div class="col-md-6 offset-md-3">
+                <form method="get" class="d-flex gap-2">
+                    <input type="date" name="date" class="form-control" value="{{ app.request.query.get('date') }}" />
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    {% if app.request.query.get('date') %}
+                        <a href="{{ path('app_repair_history') }}" class="btn btn-secondary">Clear Filter</a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>License Plate</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Technician</th>
+                        <th>Appointment Date</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for repair in repairs %}
+                        <tr>
+                            <td>{{ repair.reservation.marque }} {{ repair.reservation.modele }}</td>
+                            <td>{{ repair.reservation.immatriculation }}</td>
+                            <td>
+                                <span class="badge bg-{{ repair.status == 'approved' ? 'success' : (repair.status == 'rejected' ? 'danger' : 'warning') }}">
+                                    {{ repair.status|capitalize }}
+                                </span>
+                            </td>
+                            <td>{{ repair.description }}</td>
+                            <td>
+                                {% if repair.technician %}
+                                    {{ repair.technician.firstName }} {{ repair.technician.lastName }}
+                                {% else %}
+                                    Unknown
+                                {% endif %}
+                            </td>
+                            <td>{{ repair.appointmentDate ? repair.appointmentDate|date('Y-m-d H:i') : 'N/A' }}</td>
+                            <td>{{ repair.createdAt|date('Y-m-d H:i') }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center">No repair records found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

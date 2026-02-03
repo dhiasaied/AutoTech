@@ -1,0 +1,55 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Formulaire de Galerie{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Ajouter un nouvel élément à la galerie</h4>
+                    </div>
+                    <div class="card-body">
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Titre</label>
+                                <input type="text" class="form-control" id="title" name="title" placeholder="Ex: Checkup de voiture" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description détaillée</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Catégorie</label>
+                                <select class="form-control" id="category" name="category" required>
+                                    <option value="ALL">ALL</option>
+                                    <option value="Wash">Wash</option>
+                                    <option value="Paint">Paint</option>
+                                    <option value="Repair">Repair</option>
+                                    <option value="Support">Support</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="imagePath" class="form-label">Image de l'élément</label>
+                                <input type="file" class="form-control" id="imagePath" name="image" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Soumettre</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

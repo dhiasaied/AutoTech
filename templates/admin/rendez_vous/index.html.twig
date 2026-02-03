@@ -1,0 +1,88 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Rendez-vous{% endblock %}
+
+{% block body %}
+<div class="midde_cont">
+    <div class="container-fluid">
+        <div class="row column_title">
+            <div class="col-md-12">
+                <div class="page_title">
+                    <h2>Liste des Rendez-vous</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="white_shd full margin_bottom_30">
+                    <div class="full graph_head">
+                        <div class="heading1 margin_0">
+                            <h2>Tous les Rendez-vous</h2>
+                        </div>
+                    </div>
+                    <div class="table_section padding_infor_info">
+                        <div class="table-responsive-sm">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Date</th>
+                                        <th>Créneau</th>
+                                        <th>Disponibilité</th>
+                                        <th>Client</th>
+                                        <th>Créé le</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for rdv in rendezVous %}
+                                    <tr>
+                                        <td>{{ rdv.id }}</td>
+                                        <td>{{ rdv.date }}</td>
+                                        <td>{{ rdv.creneau }}</td>
+                                        <td>
+                                            {% if rdv.disponible %}
+                                                <span class="badge badge-success">Disponible</span>
+                                            {% else %}
+                                                <span class="badge badge-danger">Non disponible</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ rdv.user ? rdv.user.email : 'Aucun client' }}</td>
+                                        <td>{{ rdv.createdAt|date('Y-m-d H:i') }}</td>
+                                        <td>
+                                            
+
+                                            
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">Aucun rendez-vous trouvé</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.badge {
+    padding: 0.4em 0.8em;
+    font-size: 85%;
+}
+.badge-success {
+    background-color: #28a745;
+    color: white;
+}
+.badge-danger {
+    background-color: #dc3545;
+    color: white;
+}
+</style>
+{% endblock %}

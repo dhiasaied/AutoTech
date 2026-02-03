@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de paiement{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Confirmation de paiement</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Produit</th>
+                                    <th>Prix unitaire</th>
+                                    <th>Quantité</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in cart %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.price|number_format(2, ',', ' ') }} €</td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>{{ (item.price * item.quantity)|number_format(2, ',', ' ') }} €</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Total à payer:</strong></td>
+                                    <td><strong>{{ total|number_format(2, ',', ' ') }} €</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button id="confirmPayment" class="btn btn-success btn-lg">
+                            Confirmer et Payer
+                        </button>
+                        <a href="{{ path('app_cart') }}" class="btn btn-secondary btn-lg ms-2">
+                            Retour au panier
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('confirmPayment').addEventListener('click', function() {
+    // Show loading state
+    this.disabled = true;
+    this.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Traitement en cours...';
+
+    // Send payment confirmation request
+    fetch('{{ path('app_checkout_confirm') }}', {
+        method: 'POST',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success message using SweetAlert
+            Swal.fire({
+                title: 'Succès!',
+                text: data.message,
+                icon: 'success',
+                confirmButtonText: 'OK'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = data.redirect;
+                }
+            });
+        } else {
+            // Show error message
+            Swal.fire({
+                title: 'Erreur',
+                text: data.message,
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+            // Reset button state
+            this.disabled = false;
+            this.innerHTML = 'Confirmer et Payer';
+        }
+    })
+    .catch(error => {
+        // Handle network errors
+        Swal.fire({
+            title: 'Erreur',
+            text: 'Une erreur est survenue. Veuillez réessayer.',
+            icon: 'error',
+            confirmButtonText: 'OK'
+        });
+        // Reset button state
+        this.disabled = false;
+        this.innerHTML = 'Confirmer et Payer';
+    });
+});
+</script>
+{% endblock %} 

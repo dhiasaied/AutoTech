@@ -1,0 +1,206 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}D&M
+{% endblock %}
+
+{% block body %}
+	<section class="reservation">
+		<div class="container mt-5">
+			<div
+				class="row justify-content-center">
+				<!-- Section Header -->
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown text-center">
+					<h2>
+						<span class="highlight-text">Réservation Entretien</span>
+					</h2>
+					<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+						Réservez un entretien pour votre véhicule Mercedes-Benz en quelques clics. Choisissez un créneau et nous nous occupons du reste. Profitez de services exclusifs pour maintenir votre voiture en parfait état.
+					</p>
+				</div>
+				<!-- Section Header End -->
+
+				<!-- Two Columns -->
+				<div
+					class="col-md-6">
+					<!-- Description and Benefits -->
+					<div class="reservation-details">
+						<h3 class="text-danger">Pourquoi choisir un entretien Mercedes-Benz ?</h3>
+						<ul
+							class="mb-4">
+							<!-- Ajout de la marge inférieure sur l'ul -->
+							<li>
+								<strong>Experts certifiés :</strong>
+								Nos techniciens qualifiés bénéficient de formations continues et sont spécialisés dans l'entretien des véhicules Mercedes-Benz.
+							</li>
+							<li>
+								<strong>Pièces d'origine :</strong>
+								Nous utilisons uniquement des pièces d'origine Mercedes-Benz, assurant la longévité et la performance de votre véhicule.
+							</li>
+							<li>
+								<strong>Performance optimale :</strong>
+								Nous proposons des services d'entretien préventif afin de maintenir votre véhicule dans des conditions optimales.
+							</li>
+							<li>
+								<strong>Service rapide :</strong>
+								Profitez d'un entretien rapide et efficace sans compromis sur la qualité de service grâce à nos équipements de pointe.
+							</li>
+							<li>
+								<strong>Satisfaction garantie :</strong>
+								Nous nous engageons à offrir un service fiable et une expérience client exceptionnelle, avec des options personnalisées.
+							</li>
+							<li>
+								<strong>Prise en charge complète :</strong>
+								En plus de l'entretien, nous offrons un service de réparation complet, incluant les réparations mécaniques et électroniques.
+							</li>
+							<li>
+								<strong>Technologie avancée :</strong>
+								Nos ateliers sont équipés des dernières technologies pour un diagnostic précis et un entretien conforme aux normes Mercedes-Benz.
+							</li>
+							<li>
+								<strong>Entretien personnalisé :</strong>
+								Profitez de conseils personnalisés en fonction de l'historique de votre véhicule et de vos besoins spécifiques.
+							</li>
+							<li>
+								<strong>Packages d'entretien :</strong>
+								Découvrez nos forfaits d'entretien tout compris, conçus pour vous offrir la tranquillité d'esprit à un prix avantageux.
+							</li>
+						</ul>
+
+						<a
+							href="{{ path('app_Entretien') }}" class="btn btn-primary btn-overlay mt-3">
+							<!-- Ajout d'une marge supérieure sur le bouton -->
+							<i class="fa fa-car"></i>
+							Demander un entretien
+						</a>
+					</div>
+				</div>
+
+				<!-- Image Section -->
+				<div class="col-md-6">
+					<div class="card-reservation position-relative">
+						<img src="{{ asset('images/entretien.png') }}" class="card-img-top" alt="Entretien">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<section class="payer-accessoires" id="products">
+		<div class="container">
+			<div
+				class="row">
+				<!-- Section Header -->
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2>
+						<span class="highlight-text">
+							Accessoires Disponible</span>
+					</h2>
+					<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+						Découvrez notre sélection d'accessoires pour améliorer le confort et les performances de votre véhicule.
+					</p>
+				</div>
+				<!-- Section Header End -->
+				<div class="our-products py-5">
+					<div class="container">
+						<div class="row g-4">
+							{% for product in products %}
+								<div class="col-md-4 col-sm-4 col-xs-12 text-xs-center wow fadeInDown" data-wow-delay=".2s">
+									<div class="card shadow-sm border-light rounded h-100">
+										<img src="{{ asset(product.imagePath) }}" class="card-img-top rounded-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+										<div class="card-body d-flex flex-column">
+											<h5 class="card-title text-primary text-center">{{ product.name }}</h5>
+											<p class="card-text text-muted">{{ product.description | slice(0, 80) ~ '...' }}</p>
+											<p class="card-text">
+												<strong>Catégorie:</strong>
+												{{ product.category }}
+											</p>
+											<!-- Add the price here -->
+											<p class="card-text text-danger">
+												<strong>{{ product.price | number_format(2) }}
+													€</strong>
+											</p>
+											<div class="d-flex justify-content-between align-items-center mt-3">
+												<a href="{{ path('add_to_cart', {id: product.id}) }}" class="btn btn-primary">
+													<i class="fa fa-cart-plus"></i>
+													Ajouter au Panier
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							{% else %}
+								<p class="text-center w-100">Aucun produit disponible.</p>
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="menus style3" id="menuCard">
+		<div class="container">
+			<div
+				class="row">
+				<!-- Section Header -->
+				<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+					<h2>
+						<span class="highlight-text">Modèles Disponible</span>
+					</h2>
+					<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+						D&M offre des tarifs compétitifs et flexibles pour rendre le luxe automobile accessible à tous.
+					</p>
+				</div>
+				<!-- Section Header End -->
+
+				<div class="menus-container">
+					<div class="menu row">
+						{% for modele in modeles %}
+							<div class="col-md-6 wow fadeInRight animated">
+								<div
+									class="menu-column">
+									<!-- Modèle -->
+									<div class="card">
+										<img src="{{ asset(modele.imagePath) }}" alt="{{ modele.nom }}" class="card-img-top"/>
+										<div class="card-body">
+											<h5 class="card-title">{{ modele.nom }}</h5>
+											<div class="color-circles">
+											<span class="color-circle white"></span>
+											<span class="color-circle grey"></span>
+											<span class="color-circle black"></span>
+											<span class="color-circle red"></span>
+											<span class="color-circle blue"></span>
+										</div>
+											<p class="card-text">{{ modele.description }}</p>
+											<div class="food-price">
+												<span>{{ modele.prix }}</span>
+											</div>
+											<!-- Button to pass to quote -->
+											<div class="d-flex justify-content-center mt-3">
+												<a href="{{ path('app_demande', {'id': modele.id}) }}" class="btn btn-primary">
+													<i class="fa fa-clipboard"></i>
+													Demande un Devis
+												</a>
+											</div>
+										</div>
+										<!-- /card-body -->
+									</div>
+									<!-- /card -->
+								</div>
+								<!-- /menu-column -->
+							</div>
+							<!-- /col-md-6 -->
+						{% endfor %}
+					</div>
+					<!-- /row -->
+				</div>
+				<!-- /menus-container -->
+			</div>
+			<!-- /container -->
+		</div>
+		<!-- /section -->
+	</section>
+
+{% endblock %}
+

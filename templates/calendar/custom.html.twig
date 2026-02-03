@@ -1,0 +1,554 @@
+    {% extends 'base.html.twig' %}
+
+{% block title %}Calendrier{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.css">
+    <style>
+        /* Main Styles */
+        .calendar-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .calendar-header {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Calendar Table Styles */
+        .calendar-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .calendar-table th {
+            background: #F44336;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .calendar-day {
+            min-height: 120px;
+            padding: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day:hover {
+            background: #f8f9fa;
+        }
+
+        .day-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .add-event-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-event-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 10px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Event Form Styles */
+        .event-form {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            z-index: 1050;
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-form.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .form-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #F44336;
+            transform: rotate(90deg);
+        }
+
+        .time-slots-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 1rem;
+            margin-bottom: 1rem;
+            max-height: 50vh;
+        }
+
+        .time-slots-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .time-slots-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .time-slots-container::-webkit-scrollbar-thumb {
+            background: #F44336;
+            border-radius: 3px;
+        }
+
+        .time-slots-container::-webkit-scrollbar-thumb:hover {
+            background: #D32F2F;
+        }
+
+        .time-slot {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .time-slot:hover {
+            background: #e9ecef;
+        }
+
+        .time-slot.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f1f1f1;
+        }
+
+        .time-slot.selected {
+            background: #F44336;
+            color: white;
+        }
+
+        .time-slot i {
+            margin-right: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .submit-btn {
+            background: #F44336;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem 1.5rem;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .calendar-container {
+                padding: 1rem;
+            }
+
+            .calendar-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .calendar-title {
+                font-size: 1.5rem;
+            }
+
+            .event-form {
+                width: 95%;
+                max-height: 90vh;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .calendar-table {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+{% if not app.user %}
+    <div class="container-fluid bg-dark min-vh-100 py-4">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="alert alert-warning text-center p-4 shadow">
+                        <i class="fas fa-exclamation-circle fa-3x mb-3"></i>
+                        <h4 class="alert-heading">Connexion requise</h4>
+                        <p>Vous devez être connecté pour prendre un rendez-vous.</p>
+                        <hr>
+                        <a href="{{ path('app_login') }}" class="btn btn-warning btn-lg">
+                            <i class="fas fa-sign-in me-2"></i>Se connecter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="calendar-container">
+        <div class="container">
+            <div class="calendar-header">
+                <h1 class="calendar-title">{{ monthName }} {{ currentYear }}</h1>
+                <div class="calendar-nav">
+                    <button class="nav-btn" onclick="navigateMonth(-1)">
+                        <i class="fas fa-chevron-left"></i> Précédent
+                    </button>
+                    <button class="nav-btn" onclick="navigateMonth(1)">
+                        Suivant <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calendar-table">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Lundi</th>
+                            <th>Mardi</th>
+                            <th>Mercredi</th>
+                            <th>Jeudi</th>
+                            <th>Vendredi</th>
+                            <th>Samedi</th>
+                            <th>Dimanche</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for week in calendarWeeks %}
+                            <tr>
+                                {% for day in week %}
+                                    <td class="calendar-day {% if day.isUnavailable %}bg-light{% endif %}">
+                                        <div class="day-number">{{ day.date }}</div>
+                                        {% if not day.isUnavailable %}
+                                            <button class="add-event-btn" onclick="showEventForm('{{ day.date }}')">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Form Template -->
+    <div class="overlay" id="overlay"></div>
+    <form class="event-form" id="eventForm">
+        <div class="form-header">
+            <h3 class="form-title">Sélectionnez l'heure</h3>
+            <button type="button" class="close-btn" onclick="hideEventForm()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="time-slots-container">
+            {% set creneaux = {
+                '08:00 - 09:00': '08:00 - 09:00',
+                '09:00 - 10:00': '09:00 - 10:00',
+                '10:00 - 11:00': '10:00 - 11:00',
+                '11:00 - 12:00': '11:00 - 12:00',
+                '12:00 - 13:00': '12:00 - 13:00',
+                '13:00 - 14:00': '13:00 - 14:00',
+                '14:00 - 15:00': '14:00 - 15:00',
+                '15:00 - 16:00': '15:00 - 16:00',
+                '16:00 - 17:00': '16:00 - 17:00'
+            } %}
+            {% for label, value in creneaux %}
+                <div class="time-slot" data-value="{{ value }}">
+                    <input type="radio" name="creneau" id="creneau{{ value }}" value="{{ value }}">
+                    <label for="creneau{{ value }}">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ label }}</span>
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+        <button type="submit" class="submit-btn">
+            <i class="fas fa-calendar-check"></i> Réserver
+        </button>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('eventForm');
+            const overlay = document.getElementById('overlay');
+            let currentDate = null;
+
+            // Close form when clicking overlay
+            overlay.addEventListener('click', hideEventForm);
+
+            // Handle form submissions
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedCreneau = form.querySelector('input[name="creneau"]:checked');
+                if (!selectedCreneau) {
+                    Swal.fire({
+                        title: 'Erreur',
+                        text: 'Veuillez sélectionner un créneau horaire',
+                        icon: 'warning',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                // Get the reservation ID from URL if it exists
+                const urlParams = new URLSearchParams(window.location.search);
+                const reservationId = urlParams.get('reservationId');
+                
+                // Format the date properly (YYYY-MM-DD)
+                const currentYear = parseInt("{{ currentYear }}");
+                const currentMonth = parseInt("{{ currentMonth }}");
+                const formattedDate = `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(currentDate).padStart(2, '0')}`;
+                
+                console.log('Sending date:', formattedDate);
+                console.log('Sending creneau:', selectedCreneau.value);
+                
+                // Create JSON data instead of FormData
+                const jsonData = {
+                    date: formattedDate,
+                    creneau: selectedCreneau.value
+                };
+                
+                // Add reservationId if it exists
+                if (reservationId) {
+                    jsonData.reservationId = reservationId;
+                }
+                
+                fetch('{{ path('save_event') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify(jsonData),
+                    credentials: 'same-origin'
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        return response.json().then(data => {
+                            throw new Error(data.message || 'Une erreur est survenue');
+                        });
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Show success message
+                        Swal.fire({
+                            title: 'Réservation confirmée!',
+                            text: data.message,
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            location.reload();
+                        });
+                    } else {
+                        // Show error message
+                        Swal.fire({
+                            title: 'Erreur',
+                            text: data.message,
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    Swal.fire({
+                        title: 'Erreur',
+                        text: error.message || 'Une erreur est survenue lors de la communication avec le serveur.',
+                        icon: 'error',
+                        confirmButtonText: 'OK'
+                    });
+                });
+            });
+
+            // Handle time slot selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.addEventListener('click', function() {
+                    if (!this.classList.contains('disabled')) {
+                        const radio = this.querySelector('input[type="radio"]');
+                        radio.checked = true;
+                        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                        this.classList.add('selected');
+                    }
+                });
+            });
+        });
+
+        function showEventForm(date) {
+            const form = document.getElementById('eventForm');
+            const overlay = document.getElementById('overlay');
+            currentDate = date;
+            
+            // Update form title
+            form.querySelector('.form-title').textContent = `Sélectionnez l'heure pour le ${date}`;
+            
+            // Show form and overlay
+            form.classList.add('show');
+            overlay.classList.add('show');
+        }
+
+        function hideEventForm() {
+            const form = document.getElementById('eventForm');
+            const overlay = document.getElementById('overlay');
+            
+            form.classList.remove('show');
+            overlay.classList.remove('show');
+        }
+
+        function navigateMonth(offset) {
+            let currentMonth = parseInt("{{ currentMonth }}");
+            let currentYear = parseInt("{{ currentYear }}");
+
+            currentMonth += offset;
+            if (currentMonth < 1) {
+                currentMonth = 12;
+                currentYear--;
+            } else if (currentMonth > 12) {
+                currentMonth = 1;
+                currentYear++;
+            }
+
+            window.location.href = `{{ path('app_calendrier_visite') }}?month=${currentMonth}&year=${currentYear}`;
+        }
+    </script>
+{% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+{% endblock %} 

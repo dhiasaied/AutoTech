@@ -1,0 +1,84 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Véhicules{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Liste des véhicules</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Flash messages section #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <a href="{{ path('app_Vehicule') }}" class="btn btn-primary mb-3">
+                            <i class="fas fa-plus"></i> Ajouter un véhicule
+                        </a>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Modèle</th>
+                                    <th>Immatriculation</th>
+                                    <th>Statut</th>
+                                    <th>Kilométrage</th>
+                                    <th>Carburant</th>
+                                    <th>Pression des pneus</th>
+                                    <th>Température moteur</th>
+                                    <th>Localisation</th>
+                                    <th>Batterie</th>
+                                    <th>Bluetooth</th>
+                                    <th>WiFi</th>
+                                    <th>Moteur connecté</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for vehicule in Vehicules %}
+                                    <tr>
+                                        <td>{{ vehicule.modele }}</td>
+                                        <td>{{ vehicule.immatriculation }}</td>
+                                        <td>{{ vehicule.statut == 'active' ? 'Actif' : 'Inactif' }}</td>
+                                        <td>{{ vehicule.kilometrage }} km</td>
+                                        <td>{{ vehicule.carburant }}</td>
+                                        <td>{{ vehicule.pressionPneus }} bar</td>
+                                        <td>{{ vehicule.temperateurMoteur }}°C</td>
+                                        <td>{{ vehicule.loacalisation }}</td>
+                                        <td>{{ vehicule.batterie }}%</td>
+                                        <td>{{ vehicule.connectiviteBlutooth == 1 ? 'Oui' : 'Non' }}</td>
+                                        <td>{{ vehicule.connectiviteWifi == 1 ? 'Oui' : 'Non' }}</td>
+                                        <td>{{ vehicule.moteurConnecte == 1 ? 'Oui' : 'Non' }}</td>
+                                        <td>
+                                            <a href="{{ path('app_Vehicule_edit', {'id': vehicule.id}) }}" class="btn btn-warning btn-circle">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="{{ path('app_Vehicule_delete', {'id': vehicule.id}) }}" class="btn btn-danger btn-circle" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce véhicule ?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="13" class="text-center">Aucun véhicule trouvé.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

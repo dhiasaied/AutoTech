@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vos Réservations
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div
+			class="row justify-content-center">
+			<!-- Section Header -->
+			<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown text-center">
+				<h2>
+					<span class="highlight-text">Votre véhicule</span>
+				</h2>
+				<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+					Remplissez le formulaire ci-dessous pour prendre un rendez-vous. Merci de fournir les 4 derniers chiffres de votre numéro d'immatriculation et votre nom complet.
+				</p>
+			</div>
+		</div>
+		{% if reservations is not empty %}
+			<p>{{ reservations|length }}
+				Auto trouvées pour
+				{{ reservations[0].nomPrenomProprietaire }}</p>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Immatriculation</th>
+						<th>Nom et prénom du propriétaire</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for reservation in reservations %}
+						<tr>
+							<td>{{ reservation.formattedImmatriculation }}</td>
+							<td>{{ reservation.nomPrenomProprietaire }}</td>
+							<td>
+								<!-- Replace link with button -->
+								<button type="button" class="btn btn-primary" onclick="window.location.href='{{ path('app_calendrier_visite') }}'">
+									<i class="fa fa-calendar"></i>
+									Rendez-vous
+								</button>
+
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		{% else %}
+			<p>Aucune réservation trouvée pour ce propriétaire.</p>
+		{% endif %}
+	</div>
+
+{% endblock %}
+

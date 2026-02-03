@@ -1,0 +1,139 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Liste des Contacts{% endblock %}
+
+{% block body %}
+	<div class="container-fluid mt-4">
+		<div class="row justify-content-end">
+			<div class="col-sm">
+				<div class="card">
+					<div class="card-header">
+						<h4>Liste des contacts</h4>
+					</div>
+					<div class="card-body">
+						{# Displaying Flash messages if any #}
+						{% for message in app.flashes('error') %}
+							<div class="alert alert-danger">
+								{{ message }}
+							</div>
+						{% endfor %}
+						{% for message in app.flashes('success') %}
+							<div class="alert alert-success">
+								{{ message }}
+							</div>
+						{% endfor %}
+
+						<table class="table">
+							<thead>
+								<tr>
+									<th>Nom</th>
+									<th>Email</th>
+									<th>Message</th>
+									<th>Date</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for contact in contacts %}
+									<tr>
+										<td>{{ contact.name }}</td>
+										<td>{{ contact.email }}</td>
+										<td>{{ contact.message }}</td>
+										<td>{{ contact.date|date('Y-m-d H:i') }}</td>
+										<td>
+											{% if contact.response %}
+												<span class="badge bg-success">Répondu</span>
+											{% else %}
+												<span class="badge bg-warning">En attente</span>
+											{% endif %}
+										</td>
+										<td>
+											<button type="button" 
+													class="btn btn-primary btn-sm" 
+													data-bs-toggle="modal" 
+													data-bs-target="#responseModal" 
+													data-contact-id="{{ contact.id }}"
+													data-contact-name="{{ contact.name }}">
+												<i class="fa fa-reply"></i> Répondre
+											</button>
+										</td>
+									</tr>
+								{% else %}
+									<tr>
+										<td colspan="6" class="text-center">Aucun contact trouvé.</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Response Modal -->
+	<div class="modal fade" id="responseModal" tabindex="-1" aria-labelledby="responseModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="responseModalLabel">Répondre au message</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<form id="responseForm" action="{{ path('app_contact_response', {'id': 0}) }}" method="POST">
+						<input type="hidden" name="_token" value="{{ csrf_token('contact_response') }}">
+						<div class="mb-3">
+							<label for="response" class="form-label">Votre réponse</label>
+							<textarea class="form-control" id="response" name="response" rows="4" required></textarea>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+							<button type="submit" class="btn btn-primary">Envoyer la réponse</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block javascripts %}
+	<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		const responseModal = document.getElementById('responseModal');
+		const responseForm = document.getElementById('responseForm');
+		
+		if (responseModal && responseForm) {
+			responseModal.addEventListener('show.bs.modal', function(event) {
+				const button = event.relatedTarget;
+				if (button) {
+					const contactId = button.getAttribute('data-contact-id');
+					const contactName = button.getAttribute('data-contact-name');
+					
+					if (contactId) {
+						// Update form action
+						const currentAction = responseForm.getAttribute('action');
+						const newAction = currentAction.replace('/0', '/' + contactId);
+						responseForm.setAttribute('action', newAction);
+						
+						// Update modal title
+						const modalTitle = responseModal.querySelector('.modal-title');
+						if (modalTitle && contactName) {
+							modalTitle.textContent = 'Répondre à ' + contactName;
+						}
+						
+						// Clear and focus textarea
+						const textarea = responseForm.querySelector('textarea');
+						if (textarea) {
+							textarea.value = '';
+							textarea.focus();
+						}
+					}
+				}
+			});
+		}
+	});
+	</script>
+{% endblock %}
+

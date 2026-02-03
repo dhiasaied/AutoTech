@@ -1,0 +1,139 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Premium Services
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown text-center">
+				<h2>
+					<span class="highlight-text">Devis Premium</span>
+				</h2>
+				<p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+					Choisissez vos accessoires et options pour personnaliser votre expérience Mercedes-Benz.
+				</p>
+			</div>
+		</div>
+
+		<form
+			method="post" action="{{ path('app_calculer_devis', {'id': modeles.id}) }}">
+			<!-- Accessories Section -->
+			<div class="form-group">
+				<h3 class="text-center mb-4">Accessoires:</h3>
+				<div class="row">
+					{% set accessories = [
+            {'name': 'GPS', 'price': 500, 'image': asset('images/devis/gps.jpg')},
+            {'name': 'Caméra de recul', 'price': 350, 'image': asset('images/devis/camera.png')},
+            {'name': 'Sièges chauffants', 'price': 600, 'image': asset('images/devis/Sièges_chauffants.png')},
+            {'name': 'Système audio premium', 'price': 800, 'image': asset('images/devis/Système_audio.png')},
+            {'name': 'Toit ouvrant panoramique', 'price': 1000, 'image': asset('images/devis/Toit_ouvrant.png')},
+            {'name': 'Jantes en alliage', 'price': 700, 'image': asset('images/devis/Jantes.png')},
+            {'name': 'Système d\'assistance', 'price': 400, 'image': asset('images/devis/Système_dassistance.png')},
+            {'name': 'Éclairage intérieur LED', 'price': 150, 'image': asset('images/devis/led.png')},
+            {'name': 'Chargeur sans fil', 'price': 200, 'image': asset('images/devis/wireless-charging.jpg')},
+            {'name': 'Système de navigation', 'price': 900, 'image': asset('images/devis/Système_navigation.png')}
+        ] %}
+
+        {% for accessory in accessories %}
+            <div class="col-md-4">
+                <div class="item-container">
+                    <img src="{{ accessory.image }}" class="item-image" alt="{{ accessory.name }}">
+                    <div class="item-content">
+                        <h5 class="item-title">{{ accessory.name }}</h5>
+                        <p class="item-description">Prix: {{ accessory.price }} €</p>
+                        <input type="checkbox" id="{{ accessory.name | lower }}" name="accessories[]" value="{{ accessory.name }}" data-price="{{ accessory.price }}">
+                        <label for="{{ accessory.name | lower }}">Favorite</label>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+        <!-- Modifications Section -->
+        <div class="form-group">
+            <h3 class="text-center mb-4">Modifications:</h3>
+            <div class="row">
+                {% set modifications = [
+                    {'name': 'Peinture auto', 'price': 300, 'image': asset('images/devis/colors.png')},
+                    {'name': 'Changement de pneus', 'price': 200, 'image': asset('images/devis/pneus.png')},
+                    {'name': 'Mise à jour du moteur', 'price': 1200, 'image': asset('images/devis/update_moteur.jpeg')},
+                    {'name': 'Rénovation intérieure', 'price': 800, 'image': asset('images/devis/Renovation.jpeg')},
+                    {'name': 'Modification de l\'échappement', 'price': 600, 'image': asset('images/devis/echappement.jpeg')},
+                    {'name': 'Installation de lumières LED', 'price': 250, 'image': asset('images/devis/led.png')},
+                    {'name': 'Amélioration de la suspension', 'price': 700, 'image': asset('images/devis/suspension.jpeg')},
+                    {'name': 'Système audio amélioré', 'price': 900, 'image': asset('images/devis/son.jpeg')},
+                    {'name': 'Teintage des vitres', 'price': 150, 'image': asset('images/devis/tint.jpeg')},
+                    {'name': 'Ajout d’un kit aérodynamique', 'price': 1000, 'image': asset('images/devis/aero.jpeg')}
+                ] %}
+
+					{% for modification in modifications %}
+						<div class="col-md-4">
+							<div class="item-container">
+								<img src="{{ modification.image }}" class="item-image" alt="{{ modification.name }}">
+								<div class="item-content">
+									<h5 class="item-title">{{ modification.name }}</h5>
+									<p class="item-description">Prix:
+										{{ modification.price }}
+										€</p>
+									<input type="checkbox" id="{{ modification.name | lower }}" name="modifications[]" value="{{ modification.name }}" data-price="{{ modification.price }}">
+									<label for="{{ modification.name | lower }}">Favorite</label>
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+
+			<!-- Color Picker -->
+			<div class="form-group">
+				<h3 class="text-center mb-4">Couleur:</h3>
+				<div class="color-circles">
+					<div class="form-check d-flex align-items-center justify-content-between">
+						<label class="form-check-label" for="colorWhite">
+							<span class="color-circle white"></span>
+							Blanc
+						</label>
+						<input class="form-check-input ms-2" type="radio" name="color" value="Blanc" id="colorWhite">
+					</div>
+					<div class="form-check d-flex align-items-center justify-content-between">
+						<label class="form-check-label" for="colorGrey">
+							<span class="color-circle grey"></span>
+							Gris
+						</label>
+						<input class="form-check-input ms-2" type="radio" name="color" value="Gris" id="colorGrey">
+					</div>
+					<div class="form-check d-flex align-items-center justify-content-between">
+						<label class="form-check-label" for="colorBlack">
+							<span class="color-circle black"></span>
+							Noir
+						</label>
+						<input class="form-check-input ms-2" type="radio" name="color" value="Noir" id="colorBlack">
+					</div>
+					<div class="form-check d-flex align-items-center justify-content-between">
+						<label class="form-check-label" for="colorRed">
+							<span class="color-circle red"></span>
+							Rouge
+						</label>
+						<input class="form-check-input ms-2" type="radio" name="color" value="Rouge" id="colorRed">
+					</div>
+					<div class="form-check d-flex align-items-center justify-content-between">
+						<label class="form-check-label" for="colorBlue">
+							<span class="color-circle blue"></span>
+							Bleu
+						</label>
+						<input class="form-check-input ms-2" type="radio" name="color" value="Bleu" id="colorBlue">
+					</div>
+				</div>
+			</div>
+
+
+			<div class="text-center mt-4">
+				<button type="submit" class="btn btn-primary">Valider</button>
+			</div>
+		</form>
+	</div>
+{% endblock %}
+

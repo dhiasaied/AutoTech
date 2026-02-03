@@ -1,0 +1,62 @@
+{% extends 'baseback.html.twig' %}
+
+{% block title %}Modifier le Product{% endblock %}
+
+{% block body %}
+    <div class="container-fluid mt-4">
+        <div class="row justify-content-end">
+            <div class="col-sm">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Modifier le Product</h4>
+                    </div>
+                    <div class="card-body">
+                        {# Displaying Flash messages if any #}
+                        {% for message in app.flashes('error') %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nom du Product</label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required>{{ product.description }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Catégorie</label>
+                                <select class="form-control" id="category" name="category" required>
+                                    <option value="Mécanique" {% if product.category == 'Mécanique' %}selected{% endif %}>Mécanique</option>
+                                    <option value="Électrique" {% if product.category == 'Électrique' %}selected{% endif %}>Électrique</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Prix</label>
+                                <input type="number" class="form-control" id="price" name="price" value="{{ product.price }}" step="0.01" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Image du product</label>
+                                <input type="file" class="form-control" id="image" name="image">
+                                {% if product.imagePath %}
+                                    <div class="mt-2">
+                                        <img src="{{ asset(product.imagePath) }}" alt="Image du product" class="img-fluid" style="max-width: 300px;">
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

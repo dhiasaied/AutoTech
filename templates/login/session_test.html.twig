@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Session Test{% endblock %}
+
+{% block body %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card-inscription">
+        <div class="card-body">
+            <div class="col-md-12 col-sm-12 col-xs-12 section-header wow fadeInDown">
+                <h2>
+                    <span class="highlight-text">Session Information</span>
+                </h2>
+
+                <p class="col-md-8 col-sm-10 col-xs-12 col-md-offset-2 col-sm-offset-1">
+                    View your current session details and authentication status.
+                </p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="text-center">Authentication Status</h4>
+                <div class="text-center">
+                    {% if isAuthenticated %}
+                        <span class="badge bg-success p-2">Authenticated</span>
+                    {% else %}
+                        <span class="badge bg-danger p-2">Not Authenticated</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if user %}
+                <div class="mb-4">
+                    <h4 class="text-center">User Information</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tr>
+                                <th class="text-center">Email</th>
+                                <td class="text-center">{{ user.email }}</td>
+                            </tr>
+                            <tr>
+                                <th class="text-center">Roles</th>
+                                <td class="text-center">{{ user.roles|join(', ') }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <h4 class="text-center">Session Details</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th class="text-center">Session ID</th>
+                            <td class="text-center">{{ sessionId }}</td>
+                        </tr>
+                        <tr>
+                            <th class="text-center">Session Name</th>
+                            <td class="text-center">{{ sessionName }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                {% if isAuthenticated %}
+                    <a href="{{ path('app_logout') }}" class="btn btn-danger">Logout</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-primary">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

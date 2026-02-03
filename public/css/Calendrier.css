@@ -1,0 +1,21 @@
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 20px;
+}
+.calendar-header button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.calendar-header .btn-left {
+    left: 0;
+}
+.calendar-header .btn-right {
+    right: 0;
+}
+.calendar-header h2 {
+    margin: 0;
+}
