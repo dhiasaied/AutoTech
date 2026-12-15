@@ -150,7 +150,7 @@ Access control rules are defined in `config/packages/security.yaml`.
 
 ## Screenshots & Preview
 
-No screenshots are currently included in the repository. Run the application locally as described in [Getting Started](#getting-started) to preview it.
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
 
 ## Video Presentation
 
@@ -182,11 +182,12 @@ The front office and back office are built on Bootstrap's responsive grid, so pa
 
 ## Author
 
-**Dhia Eddine Saied**
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
 
 - GitHub: [@dhiasaied](https://github.com/dhiasaied)
 - LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
 
 ## License
 
-No license file is currently included in this repository. All rights are reserved by the author unless a license is added.
+© Dhia Eddine Saied — All Rights Reserved.
